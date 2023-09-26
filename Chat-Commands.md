@@ -22,7 +22,7 @@ The first thing you want to set is the Name. As seen in the example image at the
 The second thing that need to be set up for a command is the Macro. 
 Similar to the Polls, chat commands can be used to execute macros as the GM. However, using either Advanced Macros or Foundry V11, you can pass arguments to those macros from the chat message.
 
-## Setting up the Template
+# Setting up the Template
 
 The Template is what dictates how the chat message is going to be evaluated and which variables will contain the data in the macro.
 
@@ -40,6 +40,14 @@ Template: ``{{token??Trogdor the Burninator}} {{amount}}``
 If a viewer now types ``!inspire Fizzlebang 2`` into the chat. The macro will be executed, the variable ``scope.token`` will recieve the value ``Fizzlebang`` and the variable ``scope.amount`` will recieve the value ``2``. In this example it is important to note that even numerical values will be passed to the macro as strings.
 
 If a viewer instead types ``!inspire`` the macro will still execute. In this case ``scope.token`` will be evaluated as ``Trogdor the Burninator`` and ``scope.amount`` will be evaluated as an empty string.
+
+## Reserved Names
+
+Some names are automaticall populated by the module:
+
+"user" and ``scope.user`` respectively will always be overwritten by the username of the person who ran the command
+
+"isSubscribed" and ``scope.isSubscribed`` respectively will always be overwritten by if the user is a Subscriber on Twitch or a Channel Member on YouTube.
 
 # Execution Cooldown
 
